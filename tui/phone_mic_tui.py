@@ -529,12 +529,16 @@ def transport_of(serial: str | None) -> str | None:
     """USB or Wi-Fi, from the serial adb reports; None when there is no device."""
     if not serial:
         return None
-    return "Wi-Fi" if ":" in serial else "USB"
+    return "Wi-Fi" if (":" in serial or "._adb-tls-connect._tcp" in serial) else "USB"
 
 
 def address_of(serial: str | None) -> str | None:
     """The host part of an adb serial; None when there is no device."""
-    return serial.split(":")[0] if serial else None
+    if not serial:
+        return None
+    if "._adb-tls-connect._tcp" in serial:
+        return serial.split("._adb-tls-connect._tcp")[0]
+    return serial.split(":")[0]
 
 
 class LinkState(NamedTuple):

@@ -598,6 +598,7 @@ class VolumeControlTest(unittest.TestCase):
 # What `adb devices` answers in each of the situations S5 names.
 ADB_ONE_READY_WIFI = [("192.168.100.99:39999", "device")]
 ADB_ONE_READY_USB = [("R58M12345", "device")]
+ADB_ONE_READY_MDNS = [("adb-cd330907-hxbXI7._adb-tls-connect._tcp", "device")]
 ADB_ONE_UNAUTHORIZED = [("emulator-5554", "unauthorized")]
 ADB_ONE_OFFLINE = [("0123456789", "offline")]
 ADB_NONE = []
@@ -720,6 +721,12 @@ class LinkStateTest(unittest.TestCase):
                               audio_up(), True)
         self.assertEqual(link.transport, "Wi-Fi")
         self.assertEqual(link.address, "192.168.100.99")
+
+    def test_an_mdns_device_is_named_as_wifi(self):
+        link = tui.link_state(ADB_ONE_READY_MDNS, "Pixel 7", "active",
+                              audio_up(), False)
+        self.assertEqual(link.transport, "Wi-Fi")
+        self.assertEqual(link.address, "adb-cd330907-hxbXI7")
 
     def test_a_device_that_is_not_usable_still_reports_where_it_is(self):
         link = tui.link_state([("192.168.100.99:39999", "offline")], None,

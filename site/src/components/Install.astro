@@ -31,11 +31,11 @@ const phone = {
   title: t.install.phoneTitle,
   copy: 'adb pair 192.168.100.57:37123\nadb connect 192.168.100.57:37001',
   body:
-    '<span class="p">$</span> adb pair 192.168.100.57:37123\n' +
+    '<span class="p">$</span> adb pair 192.168.100.57:37123<span class="c">  # pairing port — "Pair device with pairing code"</span>\n' +
     '<span class="c">Enter pairing code:</span> 123456\n' +
     '<span class="ok">●</span> successfully paired to 192.168.100.57:37123\n' +
     '\n' +
-    '<span class="p">$</span> adb connect 192.168.100.57:37001\n' +
+    '<span class="p">$</span> adb connect 192.168.100.57:37001<span class="c">  # connection port — "IP address & Port"</span>\n' +
     '<span class="ok">●</span> connected to 192.168.100.57:37001',
 };
 
