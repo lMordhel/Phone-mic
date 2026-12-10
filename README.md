@@ -90,10 +90,23 @@ Done once. Nothing is installed on the phone.
 1. **Settings → About phone**, tap *Build number* seven times.
 2. **Settings → Developer options → Wireless debugging** → enable.
 3. Keep the phone on the same Wi-Fi as the PC, screen unlocked.
-4. Pair from the PC:
+4. Pair from the PC.
+
+   The phone's **Wireless debugging** screen shows two values: **"IP address & Port"**
+   (what `adb connect` uses) and **"Pair device with pairing code"** (a pairing port
+   plus a 6-digit code, used once by `adb pair`).
+
    ```bash
-   adb pair 192.168.100.57:PORT     # port and 6-digit code: "Pair device with pairing code"
+   adb pair 192.168.100.57:PAIR_PORT     # the pairing port; adb then asks for the 6-digit code
+   adb connect 192.168.100.57:PORT       # the "IP address & Port" value, NOT the pairing port
    ```
+
+   `adb pair` prompts for the code, and you type the 6 digits shown on the phone.
+
+   After a successful pair, the daily connect is automated by
+   `scripts/connect-phone.sh` (it remembers the last port, then mDNS), so you only
+   re-pair when the phone forgets the PC.
+
    The pairing port is also discoverable:
    ```bash
    avahi-browse -prt _adb-tls-pairing._tcp

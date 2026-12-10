@@ -27,6 +27,18 @@ const blocks = [
   },
 ];
 
+const phone = {
+  title: t.install.phoneTitle,
+  copy: 'adb pair 192.168.100.57:37123\nadb connect 192.168.100.57:37001',
+  body:
+    '<span class="p">$</span> adb pair 192.168.100.57:37123\n' +
+    '<span class="c">Enter pairing code:</span> 123456\n' +
+    '<span class="ok">●</span> successfully paired to 192.168.100.57:37123\n' +
+    '\n' +
+    '<span class="p">$</span> adb connect 192.168.100.57:37001\n' +
+    '<span class="ok">●</span> connected to 192.168.100.57:37001',
+};
+
 const check = {
   title: t.install.checkTitle,
   copy: 'phone-mic status && phone-mic start',
@@ -71,6 +83,30 @@ const check = {
         </div>
       ))
     }
+  </div>
+
+  <p class="sec-sub">
+    {t.install.phoneSub.map((seg) => (seg.code ? <code>{seg.t}</code> : seg.t))}
+  </p>
+
+  <div class="install-stack">
+    <div class="term">
+      <div class="term-head">
+        {phone.title}
+        <button
+          type="button"
+          class="copy"
+          data-copy={phone.copy}
+          data-label-copy={t.install.copyLabel}
+          data-label-copied={t.install.copyCopied}
+          data-label-failed={t.install.copyFailed}
+          aria-label={t.install.copyAria(phone.copy)}
+        >
+          {t.install.copyLabel}
+        </button>
+      </div>
+      <pre class="term-body"><code set:html={phone.body}></code></pre>
+    </div>
   </div>
 
   <div class="install-stack">
